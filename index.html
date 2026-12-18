@@ -1,74 +1,453 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>My Portfolio | Genesis</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- NAVBAR -->
+<header>
     <nav class="navbar">
-        <ul>
-            <li><a href="#profile">Profile</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#details">Details</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#inspiration">Inspiration</a></li>
-        </ul>
+        <h2 class="logo">My Portfolio</h2>
+
+        <div class="nav-links">
+            <a href="#home">Profile</a>
+            <a href="#about">About</a>
+            <a href="#details">Details</a>
+            <a href="#skills">Skills</a>
+            <a href="#inspiration">Inspiration</a>
+            <a href="#quotes">Quotes</a>
+            <a href="#facts">IT Facts</a>
+            <a href="#location">Location</a>
+            <a href="#dogs">Dogs</a>
+            <a href="#music">Music</a>
+        </div>
     </nav>
+</header>
 
-    <!-- PROFILE -->
-    <header class="profile" id="profile">
-        <img src="profile.jpg" alt="Profile Picture">
+<!-- PROFILE -->
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <img src="profile.jpg" alt="My Profile"
+             class="profile-img"
+             onerror="this.style.display='none'">
+
         <h1>Genesis E. Cabatbat</h1>
-        <p class="title">Aspiring Software Developer</p>
-    </header>
+        <h2>Aspiring Software Developer</h2>
+        <p>Welcome to my personal portfolio!</p>
+    </div>
+</section>
 
-    <!-- ABOUT ME -->
-    <section id="about">
-        <h2>About Me</h2>
+<!-- ABOUT -->
+
+<section id="about">
+    <h2>About Me</h2>
+    <div class="card">
         <p>
-            I am a BS Information Technology student at Our Lady of the Sacred Heart College of Guimba, Inc. 
-            I have a growing interest in technology, especially in how websites and applications are created. 
-            I enjoy learning new skills and improving step by step as I explore the world of programming. 
-            My goal is to become a skilled IT professional who can create useful and meaningful digital solutions. 
-            I also hope to make a positive impact by developing systems that can help people and improve everyday experiences through technology.
+            I am a Bachelor of Science in Information Technology student
+            at Our Lady of the Sacred Heart College of Guimba, Inc.
+            I am interested in technology, website development,
+            programming, and creating useful digital applications.
         </p>
-    </section>
-
-    <!-- PERSONAL DETAILS -->
-    <section id="details">
-        <h2>Personal Details</h2>
-        <table>
-            <tr><td>Full Name:</td><td>Genesis E. Cabatbat</td></tr>
-            <tr><td>Age:</td><td>19</td></tr>
-            <tr><td>Email:</td><td>genesisecabatbat617@gmail.com</td></tr>
-            <tr><td>Address:</td><td>Zone 4 Brgy. Cavite Guimba N.E</td></tr>
-        </table>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills">
-        <h2>Skills / Programming</h2>
-        <ul>
-            <li>HTML - Basic to Intermediate</li>
-            <li>CSS - Beginner</li>
-            <li>JavaScript - Learning</li>
-            <li>Python - Beginner</li>
-        </ul>
-    </section>
-
-    <!-- INSPIRATION -->
-    <section id="inspiration">
-        <h2>My Inspiration</h2>
         <p>
-            I chose the IT field because I am fascinated by how technology shapes the modern world. 
-            Programming allows me to create solutions and bring ideas to life. 
-            My goal is to become a skilled developer and work in a company where I can grow and contribute to meaningful projects.
+            My goal is to become an IT professional and create
+            meaningful digital solutions while continuously improving
+            my technical skills.
         </p>
-    </section>
+    </div>
+</section>
+
+<!-- DETAILS -->
+
+<section id="details">
+    <h2>Personal Details</h2>
+    <div class="card">
+        <p><strong>Full Name:</strong> Genesis E. Cabatbat</p>
+        <p><strong>Course:</strong> BS Information Technology</p>
+        <p><strong>School:</strong> Our Lady of the Sacred Heart College of Guimba, Inc.</p>
+        <p><strong>Location:</strong> Guimba, Nueva Ecija</p>
+        <p><strong>Email:</strong> Add your email address here</p>
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills-container">
+        <div class="card">
+            <h3>HTML</h3>
+            <p>Basic to Intermediate</p>
+        </div>
+
+        <div class="card">
+            <h3>CSS</h3>
+            <p>Beginner</p>
+        </div>
+
+        <div class="card">
+            <h3>JavaScript</h3>
+            <p>Learning</p>
+        </div>
+
+        <div class="card">
+            <h3>Python</h3>
+            <p>Beginner</p>
+        </div>
+    </div>
+</section>
+
+<!-- INSPIRATION -->
+
+<section id="inspiration">
+    <h2>My Inspiration</h2>
+    <div class="card">
+        <p>
+            Technology inspires me because it allows people to turn
+            ideas into useful solutions. I want to become a skilled
+            developer, improve my programming abilities, and create
+            websites and applications that can make a difference.
+        </p>
+    </div>
+</section>
+
+<!-- QUOTES API -->
+
+<section id="quotes">
+    <h2>Random Quotes</h2>
+    <div class="card api-card">
+        <p id="quote">Click the button to generate a quote.</p>
+        <p id="author"></p>
+
+        <button id="quote-button" onclick="getQuote()">
+            Generate Quote
+        </button>
+
+        <p id="quote-status" class="status"></p>
+    </div>
+</section>
+
+<!-- IT FACTS API -->
+
+<section id="facts">
+    <h2>IT Facts</h2>
+    <div class="card api-card">
+        <p id="fact">Click the button to discover an IT fact.</p>
+
+        <button id="fact-button" onclick="getFact()">
+            Show IT Fact
+        </button>
+
+        <p id="fact-status" class="status"></p>
+    </div>
+</section>
+
+<!-- LOCATION: GOOGLE MAPS JAVASCRIPT API -->
+
+<section id="location">
+    <h2>My Location</h2>
+
+    <div class="card">
+        <p>Guimba, Nueva Ecija, Philippines</p>
+
+        <div id="google-map" class="map"></div>
+
+        <p class="small-note">
+            Interactive map powered by Google Maps JavaScript API.
+        </p>
+    </div>
+</section>
+
+<!-- RANDOM DOG API -->
+
+<section id="dogs">
+    <h2>Random Dog Generator</h2>
+
+    <div class="card dog-card">
+        <p id="dog-status">Ready to meet a random dog?</p>
+
+        <img id="dog-image" src=""
+             alt="Random dog" hidden>
+
+        <button id="dog-button" onclick="getDog()">
+            Generate Dog
+        </button>
+    </div>
+</section>
+
+<!-- YOUTUBE IFRAME PLAYER API -->
+
+<section id="music">
+    <h2>YouTube Music Player</h2>
+
+    <div class="card music-card">
+        <p>Enjoy my selected YouTube music video!</p>
+
+        <div id="youtube-player"></div>
+
+        <p id="music-status" class="status">
+            Loading YouTube player...
+        </p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 Genesis E. Cabatbat | My Portfolio</p>
+    <p>Designed with HTML, CSS, and JavaScript.</p>
+    <a href="#home">Back to Top ↑</a>
+</footer>
+
+<script>
+
+/* =================================
+   RANDOM QUOTES API
+================================= */
+
+async function getQuote() {
+    const quote = document.getElementById("quote");
+    const author = document.getElementById("author");
+    const button = document.getElementById("quote-button");
+    const status = document.getElementById("quote-status");
+
+    button.disabled = true;
+    quote.textContent = "Loading quote...";
+    author.textContent = "";
+    status.textContent = "";
+
+    try {
+        const response = await fetch(
+            "https://dummyjson.com/quotes/random"
+        );
+
+        if (!response.ok) throw new Error("API unavailable");
+
+        const data = await response.json();
+
+        quote.textContent = "“" + data.quote + "”";
+        author.textContent = "— " + data.author;
+        status.textContent = "Quote loaded successfully!";
+
+    } catch (error) {
+        quote.textContent = "Unable to load quote. Please try again.";
+    } finally {
+        button.disabled = false;
+    }
+}
+
+
+/* =================================
+   IT FACTS API
+================================= */
+
+async function getFact() {
+    const fact = document.getElementById("fact");
+    const button = document.getElementById("fact-button");
+    const status = document.getElementById("fact-status");
+
+    button.disabled = true;
+    fact.textContent = "Loading IT fact...";
+    status.textContent = "";
+
+    try {
+        const response = await fetch(
+            "https://www.drivebird.com/api/tech-facts/random?count=1"
+        );
+
+        if (!response.ok) throw new Error("API unavailable");
+
+        const data = await response.json();
+
+        let result = null;
+
+        if (typeof data === "string") {
+            result = data;
+        } else if (Array.isArray(data)) {
+            const first = data[0];
+            result = typeof first === "string"
+                ? first
+                : first?.fact || first?.text || first?.description;
+        } else if (data && typeof data === "object") {
+            result = data.fact || data.text || data.description;
+
+            if (!result && Array.isArray(data.facts)) {
+                result = data.facts[0]?.fact || data.facts[0]?.text;
+            }
+
+            if (!result && Array.isArray(data.data)) {
+                result = data.data[0]?.fact || data.data[0]?.text;
+            }
+        }
+
+        if (!result) throw new Error("No fact returned");
+
+        fact.textContent = result;
+        status.textContent = "Fact loaded successfully!";
+
+    } catch (error) {
+        fact.textContent = "Unable to load an IT fact. Please try again.";
+    } finally {
+        button.disabled = false;
+    }
+}
+
+
+/* =================================
+   RANDOM DOG API
+================================= */
+
+async function getDog() {
+    const image = document.getElementById("dog-image");
+    const status = document.getElementById("dog-status");
+    const button = document.getElementById("dog-button");
+
+    button.disabled = true;
+    button.textContent = "Finding a dog...";
+    status.textContent = "Searching for a cute dog...";
+    image.hidden = true;
+    image.removeAttribute("src");
+
+    try {
+        const response = await fetch(
+            "https://dog.ceo/api/breeds/image/random"
+        );
+
+        if (!response.ok) throw new Error("API unavailable");
+
+        const data = await response.json();
+
+        if (data.status !== "success" || !data.message) {
+            throw new Error("No dog image received");
+        }
+
+        image.onload = function () {
+            image.hidden = false;
+            status.textContent = "Meet your random dog!";
+        };
+
+        image.onerror = function () {
+            status.textContent = "Image failed to load. Try again!";
+            image.hidden = true;
+        };
+
+        image.src = data.message;
+
+    } catch (error) {
+        status.textContent = "Couldn't fetch a dog. Please try again.";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Generate Dog";
+    }
+}
+
+
+/* =================================
+   YOUTUBE IFRAME PLAYER API
+================================= */
+
+const youtubeVideoID = "4NRXx6U8ABQ";
+
+let youtubePlayer;
+
+const youtubeScript = document.createElement("script");
+youtubeScript.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(youtubeScript);
+
+function onYouTubeIframeAPIReady() {
+
+    youtubePlayer = new YT.Player("youtube-player", {
+        width: "100%",
+        height: "390",
+        videoId: youtubeVideoID,
+
+        playerVars: {
+            playsinline: 1,
+            rel: 0
+        },
+
+        events: {
+            onReady: function () {
+                document.getElementById("music-status").textContent =
+                    "YouTube player ready! Press play to listen.";
+            },
+
+            onStateChange: function (event) {
+                const status = document.getElementById("music-status");
+
+                if (event.data === YT.PlayerState.PLAYING) {
+                    status.textContent = "Now playing!";
+                } else if (event.data === YT.PlayerState.PAUSED) {
+                    status.textContent = "Music paused.";
+                } else if (event.data === YT.PlayerState.ENDED) {
+                    status.textContent = "Video finished.";
+                }
+            },
+
+            onError: function () {
+                document.getElementById("music-status").textContent =
+                    "This video cannot be played here. It may have embedding restrictions.";
+            }
+        }
+    });
+}
+
+
+/* =================================
+   GOOGLE MAPS JAVASCRIPT API
+================================= */
+
+/* GOOGLE MAPS DEMO KEY
+   PASTE YOUR COPIED DEMO KEY BELOW
+*/
+
+const googleMapsAPIKey = "AIzaSyAT8FN6yk2H2SOKwKKHg8CcZ3c6FY0_V_M";
+
+async function initMap() {
+
+    const position = {
+        lat: 15.677477,
+        lng: 120.769812
+    };
+
+    try {
+        const { Map } = await google.maps.importLibrary("maps");
+        const { AdvancedMarkerElement } =
+            await google.maps.importLibrary("marker");
+
+        const map = new Map(
+            document.getElementById("google-map"),
+            {
+                center: position,
+                zoom: 14,
+                mapId: "DEMO_MAP_ID"
+            }
+        );
+
+        new AdvancedMarkerElement({
+            map: map,
+            position: position,
+            title: "Guimba, Nueva Ecija"
+        });
+
+    } catch (error) {
+        console.error("Google Maps error:", error);
+        document.getElementById("google-map").textContent =
+            "Unable to load Google Maps. Please check your Demo Key.";
+    }
+}
+
+</script>
+
+<!-- GOOGLE MAPS DEMO KEY SCRIPT -->
+
+<script async
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAT8FN6yk2H2SOKwKKHg8CcZ3c6FY0_V_M&loading=async&callback=initMap&v=weekly">
+</script>
 
 </body>
 </html>
